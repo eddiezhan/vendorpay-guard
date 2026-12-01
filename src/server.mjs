@@ -13,6 +13,7 @@ const recordFile = path.join(__dirname, "..", "data", "records.jsonl");
 const store = new RecordStore(recordFile);
 
 const port = Number(process.env.PORT ?? 3000);
+const host = process.env.HOST ?? "127.0.0.1";
 const nodeUrl = process.env.TELEGRAPH_NODE_URL ?? "https://devnode.telegraphprotocol.com";
 const network = process.env.PAYMENT_NETWORK ?? "eip155:84532";
 const asset =
@@ -347,8 +348,8 @@ const server = http.createServer(async (req, res) => {
 });
 
 await store.load();
-server.listen(port, "127.0.0.1", () => {
+server.listen(port, host, () => {
   console.log(
-    `VendorPay Guard listening on http://127.0.0.1:${port} (live=${liveEnabled}, testnet=true)`,
+    `VendorPay Guard listening on http://${host}:${port} (live=${liveEnabled}, testnet=true)`,
   );
 });
