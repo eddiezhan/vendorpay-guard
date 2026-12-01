@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Fail-closed vendor payout screening with paid Telegraph risk intelligence."
+    />
+    <title>VendorPay Guard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="VendorPay Guard home">
+        <span class="brand-mark">VP</span>
+        <span>VendorPay Guard</span>
+      </a>
+      <span class="network-pill"><span></span> Base Sepolia testnet</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">PRE-PAYMENT CONTROL</p>
+          <h1>Stop risky vendor payouts before money moves.</h1>
+          <p class="lede">
+            VendorPay Guard buys one fresh Telegraph transaction-risk signal,
+            applies a fail-closed policy, and records the result, cost and
+            settlement receipt.
+          </p>
+        </div>
+        <aside class="policy-card" aria-label="Approval policy">
+          <span>Approval rule</span>
+          <strong>LOW only</strong>
+          <p>Score must stay within your threshold. Unknown, failed, over-budget and risky answers produce HOLD.</p>
+        </aside>
+      </section>
+
+      <section class="metrics" aria-label="Current run">
+        <article>
+          <span>Decision</span>
+          <strong id="metric-decision">Waiting</strong>
+        </article>
+        <article>
+          <span>Intelligence cost</span>
+          <strong id="metric-cost">$0.00</strong>
+        </article>
+        <article>
+          <span>End-to-end latency</span>
+          <strong id="metric-latency">—</strong>
+        </article>
+        <article>
+          <span>Evidence</span>
+          <strong id="metric-evidence">No run yet</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <form id="check-form" class="check-form">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">NEW DECISION</p>
+              <h2>Screen a vendor payout</h2>
+            </div>
+            <span id="server-state" class="server-state">Checking service…</span>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Supplier
+              <input id="supplier" name="supplier" value="Northstar Components Ltd." maxlength="120" required />
+            </label>
+            <label>
+              Vendor amount (USD)
+              <input id="amountUsd" name="amountUsd" type="number" min="0.01" step="0.01" value="2400" required />
+            </label>
+            <label class="full">
+              Transaction hash
+              <input
+                id="transaction"
+                name="transaction"
+                class="mono"
+                value="0x3f8a4b0dc8a1c8b4ad44a0b7b4c671cbe3dd0f5f7a2f6f1bb1f2a5e7be0fc4ab"
+                pattern="0x[0-9a-fA-F]{64}"
+                required
+              />
+            </label>
+            <label>
+              Intelligence budget
+              <span class="input-prefix"><span>$</span><input id="budgetUsd" name="budgetUsd" type="number" min="0.01" step="0.01" value="0.01" required /></span>
+            </label>
+            <label>
+              Maximum risk score
+              <input id="riskThreshold" name="riskThreshold" type="number" min="0" max="1" step="0.01" value="0.35" required />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="live-button" type="submit" class="primary">
+              Buy risk signal · $0.01
+            </button>
+            <button id="fixture-button" type="button" class="secondary">
+              Run UNKNOWN failure fixture
+            </button>
+          </div>
+          <p class="fine-print">
+            Live mode signs a USDC payment on Base Sepolia only. It does not
+            move the vendor payout. A 402 challenge alone is not recorded as a
+            purchase.
+          </p>
+        </form>
+
+        <aside id="result-panel" class="result-panel">
+          <div class="result-placeholder">
+            <span class="pulse-dot"></span>
+            <h2>No decision yet</h2>
+            <p>Run the paid check to create auditable evidence.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="history">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AUDIT LOG</p>
+            <h2>Recent decisions</h2>
+          </div>
+          <button id="refresh-button" class="text-button" type="button">Refresh</button>
+        </div>
+        <div id="records" class="record-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>VendorPay Guard · Telegraph H2 Apps &amp; Agents</span>
+      <span>Testnet evidence is labelled explicitly.</span>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

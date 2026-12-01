@@ -1,0 +1,8 @@
+.env
+data/records.jsonl
+data/runtime/
+node_modules/
+playwright-report/
+test-results/
+*.log
+*.png

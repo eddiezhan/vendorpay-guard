@@ -1,0 +1,33 @@
+{
+  "name": "vendorpay-guard",
+  "version": "1.0.0",
+  "description": "Fail-closed vendor payout screening with paid Telegraph risk intelligence.",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test",
+    "check": "node --check src/server.mjs && node --check src/telegraph-client.mjs"
+  },
+  "keywords": [
+    "telegraph",
+    "x402",
+    "risk",
+    "stablecoin",
+    "agent"
+  ],
+  "author": "Eddie Zhan",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@x402/core": "^2.32.0",
+    "@x402/evm": "^2.32.0",
+    "@x402/fetch": "^2.32.0",
+    "viem": "^2.58.8"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
